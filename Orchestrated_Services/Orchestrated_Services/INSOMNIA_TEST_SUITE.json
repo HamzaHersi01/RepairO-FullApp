@@ -1,0 +1,638 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-08-25T14:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.8",
+  "resources": [
+    {
+      "_id": "req_000",
+      "parentId": "fld_auth",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/auth/register",
+      "name": "1. Register Customer",
+      "description": "Register a new customer user account",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Customer\",\n  \"email\": \"john.customer@example.com\",\n  \"password\": \"password123\",\n  \"phoneNumber\": \"1234567890\",\n  \"address\": \"123 Main St\",\n  \"postcode\": \"B7 4EW\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692974400000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_001",
+      "parentId": "fld_auth",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/auth/register-provider",
+      "name": "2. Register Service Provider",
+      "description": "Register a new service provider account",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"firstName\": \"Mike\",\n  \"lastName\": \"Provider\",\n  \"email\": \"mike.provider@example.com\",\n  \"password\": \"password123\",\n  \"phoneNumber\": \"0987654321\",\n  \"address\": \"456 Service St\",\n  \"postcode\": \"B7 4EW\",\n  \"expertise\": [\"Plumbing\", \"Electrical\"],\n  \"experienceYears\": 5,\n  \"description\": \"Professional service provider with 5 years experience\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692974300000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_002",
+      "parentId": "fld_auth",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/auth/login",
+      "name": "3. Login Customer",
+      "description": "Login customer and get JWT token",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"john.customer@example.com\",\n  \"password\": \"password123\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692974200000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_003",
+      "parentId": "fld_auth",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/auth/login",
+      "name": "4. Login Service Provider",
+      "description": "Login service provider and get JWT token",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"mike.provider@example.com\",\n  \"password\": \"password123\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692974100000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_004",
+      "parentId": "fld_jobs",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/orchestrated/jobs",
+      "name": "5. Create Job (Customer)",
+      "description": "Customer creates a new job posting",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"title\": \"Fix Kitchen Sink\",\n  \"description\": \"Kitchen sink is leaking and needs urgent repair. The faucet is dripping constantly and there's water pooling under the sink.\",\n  \"category\": \"Plumbing\",\n  \"location\": {\n    \"address\": \"123 Main St\",\n    \"city\": \"Birmingham\",\n    \"state\": \"West Midlands\",\n    \"zipCode\": \"B7 4EW\",\n    \"coordinates\": {\n      \"lat\": 52.4862,\n      \"lng\": -1.8904\n    }\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.customer_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692974000000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_005",
+      "parentId": "fld_jobs",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/jobs",
+      "name": "6. Get All Jobs",
+      "description": "Get all available jobs (for provider to see)",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.provider_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692973900000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_006",
+      "parentId": "fld_jobs",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/jobs/{{ _.job_id }}",
+      "name": "7. Get Job Details",
+      "description": "Get specific job details",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.provider_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692973800000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_007",
+      "parentId": "fld_interactions",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/orchestrated/jobs/{{ _.job_id }}/accept",
+      "name": "8. Accept Job (Provider)",
+      "description": "Service provider accepts the job",
+      "method": "POST",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.provider_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692973700000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_008",
+      "parentId": "fld_interactions",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/orchestrated/jobs/{{ _.job_id }}/with-interaction",
+      "name": "9. Get Job with Interaction",
+      "description": "Get job details with interaction status",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.customer_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692973600000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_009",
+      "parentId": "fld_interactions",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/orchestrated/jobs/{{ _.job_id }}/complete",
+      "name": "10. Complete Job (Provider)",
+      "description": "Service provider marks job as completed",
+      "method": "POST",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.provider_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692973500000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_010",
+      "parentId": "fld_feedback",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/orchestrated/jobs/{{ _.job_id }}/review",
+      "name": "11. Submit Review (Customer)",
+      "description": "Customer submits review for completed job",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"rating\": 5,\n  \"comment\": \"Outstanding work! Mike was professional, punctual, and fixed the kitchen sink perfectly. The leak is completely gone and he cleaned up after himself. Highly recommend this service provider!\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.customer_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692973400000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_011",
+      "parentId": "fld_feedback",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/reviews/{{ _.provider_id }}",
+      "name": "12. Get Provider Reviews",
+      "description": "Get all reviews for the service provider",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1692973300000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_012",
+      "parentId": "fld_feedback",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/reviews/{{ _.provider_id }}/average",
+      "name": "13. Get Provider Average Rating",
+      "description": "Get average rating for the service provider",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1692973200000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_013",
+      "parentId": "fld_feedback",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/orchestrated/service-provider/{{ _.provider_id }}/profile-with-reviews",
+      "name": "14. Get Enhanced Provider Profile",
+      "description": "Get provider profile with reviews and ratings",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1692973100000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_014",
+      "parentId": "fld_feedback",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/orchestrated/jobs/{{ _.job_id }}/complete-details",
+      "name": "15. Get Complete Job Details",
+      "description": "Get job with interaction and provider rating",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1692973000000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_015",
+      "parentId": "fld_users",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/users/profile",
+      "name": "16. Get Customer Profile",
+      "description": "Get customer user profile",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.customer_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692972900000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_016",
+      "parentId": "fld_users",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/service-providers/profile",
+      "name": "17. Get Provider Profile",
+      "description": "Get service provider profile",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.provider_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692972800000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_017",
+      "parentId": "fld_health",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/health",
+      "name": "18. Orchestrator Health Check",
+      "description": "Check health of all services",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1692972700000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_018",
+      "parentId": "fld_health",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "http://localhost:3003/health",
+      "name": "19. Feedback Service Health",
+      "description": "Direct health check for Feedback Service",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1692972600000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_019",
+      "parentId": "fld_dashboard",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/orchestrated/dashboard",
+      "name": "20. Customer Dashboard",
+      "description": "Get customer dashboard with jobs and stats",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.customer_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692972500000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_020",
+      "parentId": "fld_dashboard",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "{{ _.base_url }}/api/orchestrated/jobs-with-interactions",
+      "name": "21. Jobs with Interactions",
+      "description": "Get jobs with interaction status for user",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.provider_token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692972400000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_021",
+      "parentId": "fld_direct_feedback",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "http://localhost:3003/api/reviews",
+      "name": "22. Direct Review Submission",
+      "description": "Submit review directly to Feedback Service (with GUIDs)",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"jobId\": \"68ac58c4-3297-c197-4c89-b03d00000000\",\n  \"reviewerId\": \"68ac5587-0143-fa7e-8e83-951d00000000\",\n  \"providerId\": \"68ac5589-0143-fa7e-8e83-952000000000\",\n  \"rating\": 4,\n  \"comment\": \"Good service, completed on time.\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1692972300000,
+      "_type": "request"
+    },
+    {
+      "_id": "req_022",
+      "parentId": "fld_direct_feedback",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "url": "http://localhost:3003/api/reviews/68ac5589-0143-fa7e-8e83-952000000000",
+      "name": "23. Direct Get Reviews",
+      "description": "Get reviews directly from Feedback Service",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": -1692972200000,
+      "_type": "request"
+    },
+    {
+      "_id": "env_base",
+      "parentId": "wrk_main",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "customer_token": "",
+        "provider_token": "",
+        "customer_id": "",
+        "provider_id": "",
+        "job_id": ""
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url",
+          "customer_token",
+          "provider_token",
+          "customer_id",
+          "provider_id",
+          "job_id"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 1692974400000,
+      "_type": "environment"
+    },
+    {
+      "_id": "jar_cookies",
+      "parentId": "wrk_main",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "name": "Default Jar",
+      "cookies": [],
+      "_type": "cookie_jar"
+    },
+    {
+      "_id": "spc_main",
+      "parentId": "wrk_main",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "fileName": "RepairO Backend API",
+      "contents": "",
+      "contentType": "yaml",
+      "_type": "api_spec"
+    },
+    {
+      "_id": "wrk_main",
+      "parentId": null,
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "name": "RepairO Backend API Test Suite",
+      "description": "Complete end-to-end testing suite for RepairO microservices including User Management, Job Discovery, Job Interaction, and Feedback Service",
+      "_type": "workspace"
+    },
+    {
+      "_id": "fld_auth",
+      "parentId": "wrk_main",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "name": "🔐 Authentication",
+      "description": "User registration and authentication endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1692974400000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_jobs",
+      "parentId": "wrk_main",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "name": "💼 Job Management",
+      "description": "Job posting and discovery endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1692974300000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_interactions",
+      "parentId": "wrk_main",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "name": "🔄 Job Interactions",
+      "description": "Job acceptance, completion, and status endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1692974200000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_feedback",
+      "parentId": "wrk_main",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "name": "⭐ Feedback & Reviews",
+      "description": "Review submission and rating endpoints (Orchestrated)",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1692974100000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_direct_feedback",
+      "parentId": "wrk_main",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "name": "🎯 Direct Feedback Service",
+      "description": "Direct API calls to Feedback Service (with GUID format)",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1692974050000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_users",
+      "parentId": "wrk_main",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "name": "👤 User Profiles",
+      "description": "User and service provider profile endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1692974000000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_dashboard",
+      "parentId": "wrk_main",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "name": "📊 Dashboard & Analytics",
+      "description": "Dashboard and aggregated data endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1692973900000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_health",
+      "parentId": "wrk_main",
+      "modified": 1692974400000,
+      "created": 1692974400000,
+      "name": "🏥 Health Checks",
+      "description": "Service health and monitoring endpoints",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": -1692973800000,
+      "_type": "request_group"
+    }
+  ]
+}

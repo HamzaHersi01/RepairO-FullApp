@@ -1,0 +1,164 @@
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: repairo-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: repairo
+    volumes:
+      - mongodb_data:/data/db
+      - ./init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    networks:
+      - repairo-network
+
+  # User Management Service
+  user-management:
+    build:
+      context: ./UserManagement
+      dockerfile: Dockerfile
+    container_name: repairo-user-management
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      MONGODB_URI: mongodb://admin:password123@mongodb:27017/repairo-users?authSource=admin
+      JWT_SECRET: your-super-secret-jwt-key-change-this-in-production
+    depends_on:
+      - mongodb
+    networks:
+      - repairo-network
+    volumes:
+      - ./UserManagement:/app
+      - /app/node_modules
+
+  # Posting Discovery Service
+  posting-discovery:
+    build:
+      context: ./Posting-Discovery-main
+      dockerfile: Dockerfile
+    container_name: repairo-posting-discovery
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      MONGO_URI: mongodb://admin:password123@mongodb:27017/repairo-jobs?authSource=admin
+      JWT_SECRET: your-super-secret-jwt-key-change-this-in-production
+      USER_MANAGEMENT_URL: http://user-management:3000
+      CLOUDINARY_CLOUD_NAME: your-cloud-name
+      CLOUDINARY_API_KEY: your-api-key
+      CLOUDINARY_API_SECRET: your-api-secret
+    depends_on:
+      - mongodb
+    networks:
+      - repairo-network
+    volumes:
+      - ./Posting-Discovery-main:/app
+      - /app/node_modules
+
+  # Job Interaction Service
+  job-interaction:
+    build:
+      context: ./job-interaction-main
+      dockerfile: Dockerfile
+    container_name: repairo-job-interaction
+    restart: unless-stopped
+    ports:
+      - "3002:8000"
+    environment:
+      MONGO_URI: mongodb://admin:password123@mongodb:27017/repairo-jobs?authSource=admin
+      JWT_SECRET: your-super-secret-jwt-key-change-this-in-production
+      JOB_SVC_URL: http://posting-discovery:3001
+      ROOT_PATH: /job-interaction
+      CORS_ALLOW_ORIGINS: http://localhost:3000,http://localhost:3001,http://localhost:3002,http://localhost:8080
+      DEV_MODE: "1"
+    depends_on:
+      - mongodb
+      - posting-discovery
+    networks:
+      - repairo-network
+    volumes:
+      - ./job-interaction-main:/app
+      - /app/.venv
+
+  # PostgreSQL Database for Feedback Service
+  postgres:
+    image: postgres:16
+    container_name: repairo-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: feedbackdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - repairo-network
+
+  # Feedback Service
+  feedback-service:
+    build:
+      context: ./FeedbackService
+      dockerfile: Dockerfile
+    container_name: repairo-feedback-service
+    restart: unless-stopped
+    ports:
+      - "3003:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      POSTGRES_CONNECTION: Host=postgres;Port=5432;Database=feedbackdb;Username=postgres;Password=postgres
+      Auth__Enabled: "true"
+      Auth__Authority: http://user-management:3000
+      Auth__Audience: feedback-api
+      JWT_SECRET: your-super-secret-jwt-key-change-this-in-production
+    depends_on:
+      - postgres
+    networks:
+      - repairo-network
+
+  # Express Orchestrator
+  orchestrator:
+    build:
+      context: ./orchestrator
+      dockerfile: Dockerfile
+    container_name: repairo-orchestrator
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      NODE_ENV: development
+      ORCHESTRATOR_PORT: 8080
+      USER_MANAGEMENT_URL: http://user-management:3000
+      POSTING_DISCOVERY_URL: http://posting-discovery:3001
+      JOB_INTERACTION_URL: http://job-interaction:8000
+      FEEDBACK_SERVICE_URL: http://feedback-service:8080
+      JWT_SECRET: your-super-secret-jwt-key-change-this-in-production
+      ALLOWED_ORIGINS: http://localhost:3000,http://localhost:3001,http://localhost:3002,http://localhost:3003,http://localhost:8080
+    depends_on:
+      - user-management
+      - posting-discovery
+      - job-interaction
+      - feedback-service
+    networks:
+      - repairo-network
+    volumes:
+      - ./orchestrator:/app
+      - /app/node_modules
+
+volumes:
+  mongodb_data:
+  postgres_data:
+
+networks:
+  repairo-network:
+    driver: bridge
